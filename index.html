@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cocentaina · Comparativa 19-23 por distrito y sección</title>
+<title>Cocentaina · Congreso 2026 por distrito y sección</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root { --ink:#1f2328; --muted:#5f6670; --line:#e3e5e8; --bg:#f6f7f8; }
@@ -53,7 +53,7 @@
 <body>
 <div id="map"></div>
 <header>
-  <h1>Cocentaina · Resultados 2023</h1>
+  <h1>Cocentaina · Congreso 2026</h1>
   <p>Pasa por encima o pulsa una sección para ver los votos por partido.</p>
   <div id="estado">Cargando datos…</div>
 </header>
@@ -71,7 +71,7 @@
 window.CONFIG = {
   SUPABASE_URL: "https://wtjsbrmdffhxkictnuht.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_TaOge8y4cYRDeKfLC_hNRA_s9-o1cUQ",          // <-- pega aquí tu clave anon / publishable
-  TABLA: "comparativa_19_23"
+  TABLA: "congreso_2026"
 };
 
 </script>
@@ -80,41 +80,52 @@ window.SECCIONES = {"features":[{"geometry":{"type":"Polygon","coordinates":[[[-
 
 </script>
 <script>
-// Copia local de la hoja "COMPARATIVA 19-23". Solo se usa si Supabase no está configurado o no responde.
+// Copia local de la hoja "Resultados Congreso" (Excel 2026). Solo se usa si Supabase no está configurado o no responde.
 window.DATOS_RESPALDO = [
-  {distrito:1, seccion:1, mesa:"U", nulos:9,  blancos:2,    compromis:128, psoe:128, vox:43, eupv:21, pp:148},
-  {distrito:1, seccion:3, mesa:"U", nulos:7,  blancos:3,    compromis:109, psoe:141, vox:24, eupv:15, pp:65},
-  {distrito:1, seccion:4, mesa:"A", nulos:4,  blancos:2,    compromis:106, psoe:99,  vox:22, eupv:11, pp:127},
-  {distrito:1, seccion:4, mesa:"B", nulos:11, blancos:null, compromis:64,  psoe:91,  vox:17, eupv:10, pp:118},
-  {distrito:1, seccion:5, mesa:"A", nulos:11, blancos:5,    compromis:129, psoe:164, vox:28, eupv:22, pp:152},
-  {distrito:1, seccion:5, mesa:"B", nulos:5,  blancos:3,    compromis:144, psoe:145, vox:45, eupv:17, pp:181},
-  {distrito:1, seccion:6, mesa:"A", nulos:12, blancos:1,    compromis:101, psoe:125, vox:30, eupv:23, pp:94},
-  {distrito:1, seccion:6, mesa:"B", nulos:17, blancos:3,    compromis:88,  psoe:94,  vox:30, eupv:21, pp:92},
-  {distrito:1, seccion:7, mesa:"U", nulos:12, blancos:6,    compromis:131, psoe:151, vox:33, eupv:14, pp:162},
-  {distrito:1, seccion:8, mesa:"A", nulos:4,  blancos:6,    compromis:98,  psoe:80,  vox:19, eupv:20, pp:107},
-  {distrito:1, seccion:8, mesa:"B", nulos:6,  blancos:2,    compromis:86,  psoe:91,  vox:19, eupv:17, pp:98},
-  {distrito:1, seccion:9, mesa:"A", nulos:10, blancos:4,    compromis:94,  psoe:77,  vox:15, eupv:9,  pp:128},
-  {distrito:1, seccion:9, mesa:"B", nulos:8,  blancos:8,    compromis:116, psoe:90,  vox:9,  eupv:16, pp:129},
-  {distrito:2, seccion:1, mesa:"A", nulos:9,  blancos:9,    compromis:89,  psoe:118, vox:44, eupv:21, pp:239},
-  {distrito:2, seccion:1, mesa:"B", nulos:4,  blancos:10,   compromis:100, psoe:108, vox:44, eupv:18, pp:193}
+  {distrito:1, seccion:1, mesa:"U", psoe:190, pp:143, vox:90,  salf:4,  compromis:86,  frente_obrero:5, autonomos:1, pcte:1, pacma:2, nulos:11, blancos:5},
+  {distrito:1, seccion:3, mesa:"U", psoe:173, pp:82,  vox:60,  salf:14, compromis:49,  frente_obrero:5, autonomos:0, pcte:0, pacma:1, nulos:8,  blancos:0},
+  {distrito:1, seccion:4, mesa:"A", psoe:148, pp:115, vox:53,  salf:6,  compromis:54,  frente_obrero:0, autonomos:0, pcte:0, pacma:0, nulos:8,  blancos:2},
+  {distrito:1, seccion:4, mesa:"B", psoe:116, pp:116, vox:57,  salf:5,  compromis:43,  frente_obrero:4, autonomos:0, pcte:1, pacma:2, nulos:7,  blancos:7},
+  {distrito:1, seccion:5, mesa:"A", psoe:204, pp:143, vox:71,  salf:9,  compromis:73,  frente_obrero:5, autonomos:0, pcte:0, pacma:3, nulos:8,  blancos:8},
+  {distrito:1, seccion:5, mesa:"B", psoe:167, pp:187, vox:114, salf:8,  compromis:100, frente_obrero:3, autonomos:0, pcte:1, pacma:1, nulos:11, blancos:3},
+  {distrito:1, seccion:6, mesa:"A", psoe:145, pp:117, vox:90,  salf:15, compromis:75,  frente_obrero:1, autonomos:2, pcte:1, pacma:2, nulos:5,  blancos:6},
+  {distrito:1, seccion:6, mesa:"B", psoe:164, pp:110, vox:80,  salf:11, compromis:56,  frente_obrero:3, autonomos:1, pcte:0, pacma:1, nulos:6,  blancos:5},
+  {distrito:1, seccion:7, mesa:"U", psoe:200, pp:166, vox:69,  salf:10, compromis:101, frente_obrero:1, autonomos:0, pcte:1, pacma:3, nulos:5,  blancos:5},
+  {distrito:1, seccion:8, mesa:"A", psoe:157, pp:101, vox:55,  salf:3,  compromis:46,  frente_obrero:1, autonomos:1, pcte:0, pacma:1, nulos:1,  blancos:4},
+  {distrito:1, seccion:8, mesa:"B", psoe:115, pp:109, vox:51,  salf:14, compromis:52,  frente_obrero:2, autonomos:1, pcte:0, pacma:0, nulos:8,  blancos:2},
+  {distrito:1, seccion:9, mesa:"A", psoe:120, pp:121, vox:60,  salf:4,  compromis:52,  frente_obrero:1, autonomos:0, pcte:0, pacma:1, nulos:3,  blancos:4},
+  {distrito:1, seccion:9, mesa:"B", psoe:122, pp:129, vox:59,  salf:8,  compromis:72,  frente_obrero:1, autonomos:0, pcte:0, pacma:0, nulos:4,  blancos:0},
+  {distrito:2, seccion:1, mesa:"A", psoe:182, pp:282, vox:133, salf:18, compromis:82,  frente_obrero:5, autonomos:1, pcte:2, pacma:3, nulos:8,  blancos:9},
+  {distrito:2, seccion:1, mesa:"B", psoe:157, pp:226, vox:131, salf:25, compromis:66,  frente_obrero:3, autonomos:2, pcte:0, pacma:1, nulos:6,  blancos:14}
 ];
 
 </script>
 <script>
-// Columnas I–M de la hoja: encabezado tal cual + clave en la tabla de Supabase + color
+// Partidos principales: columnas D–H de la hoja + clave en la tabla de Supabase + color.
+// Son los que cuentan para "partido más votado" y salen en la leyenda.
 const PARTIDOS = [
-  { col:"compromis", nombre:"COMPROMIS", color:"#F39200" },
-  { col:"psoe",      nombre:"PSOE",      color:"#E30613" },
-  { col:"vox",       nombre:"VOX",       color:"#5AB031" },
-  { col:"eupv",      nombre:"EUPV",      color:"#8E1B3A" },
-  { col:"pp",        nombre:"PP",        color:"#1D84CE" }
+  { col:"psoe",      nombre:"PSOE",               color:"#E30613" },
+  { col:"pp",        nombre:"PP",                 color:"#1D84CE" },
+  { col:"vox",       nombre:"VOX",                color:"#5AB031" },
+  { col:"salf",      nombre:"Se Acabó La Fiesta", color:"#4A4A4A" },
+  { col:"compromis", nombre:"Compromís",          color:"#F39200" }
 ];
-// Columnas F y H: se muestran en el modal junto a los partidos, pero no cuentan para "partido más votado"
+// Partidos minoritarios (columnas I–L, "Recuento de otros"), nulos y blancos: salen en el modal
 const OTROS = [
-  { col:"nulos",   nombre:"Nulos",   color:"#6b7078" },
-  { col:"blancos", nombre:"Blancos", color:"#c4c8cd" }
+  { col:"frente_obrero", nombre:"Frente Obrero",      color:"#9C1C1C" },
+  { col:"autonomos",     nombre:"Partido Autónomos",  color:"#8D6E63" },
+  { col:"pcte",          nombre:"PCTE",               color:"#B23A48" },
+  { col:"pacma",         nombre:"PACMA",              color:"#2E7D32" },
+  { col:"nulos",         nombre:"Nulos",              color:"#6b7078" },
+  { col:"blancos",       nombre:"Blancos",            color:"#c4c8cd" }
 ];
 const COLUMNAS = [...PARTIDOS, ...OTROS];
+const EMPATE = { nombre:"Empate", color:"#9aa0a6" };
+// Devuelve el partido más votado de una sección, o EMPATE si los dos primeros tienen los mismos votos
+function ganador(sec) {
+  const [a, b] = ordenados(sec);
+  return b && a.votos === b.votos ? EMPATE : a;
+}
 const fmt = new Intl.NumberFormat("es-ES");
 const pct = new Intl.NumberFormat("es-ES", { style:"percent", minimumFractionDigits:1, maximumFractionDigits:1 });
 
@@ -188,7 +199,7 @@ function pintarModal(sec) {
         </tr>`).join("")}
       </tbody>
     </table>
-    <div class="pie">% sobre el total de votos emitidos: partidos + nulos + blancos (${fmt.format(total)} votos).</div>`;
+    <div class="pie">% sobre el total de votos emitidos: partidos + nulos + blancos (${fmt.format(total)} votos). Congreso, 29/11/2026.</div>`;
   modal.classList.add("visible");
 }
 
@@ -219,8 +230,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); })
   const capa = L.geoJSON(window.SECCIONES, {
     style: f => {
       const sec = datos[`${f.properties.cdis}-${f.properties.csec}`];
-      const ganador = sec ? ordenados(sec)[0] : null;
-      return { color:"#333", weight:1.5, fillColor: ganador ? ganador.color : "#bbb", fillOpacity:.35 };
+      const g = sec ? ganador(sec) : null;
+      return { color:"#333", weight:1.5, fillColor: g ? g.color : "#bbb", fillOpacity:.35 };
     },
     onEachFeature: (f, layer) => {
       const k = `${f.properties.cdis}-${f.properties.csec}`;
@@ -255,7 +266,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); })
   const leyenda = L.control({ position:"bottomright" });
   leyenda.onAdd = () => {
     const d = L.DomUtil.create("div","leyenda");
-    d.innerHTML = "<b>Partido más votado</b>" + PARTIDOS.map(p => `<div><span style="background:${p.color}"></span>${p.nombre}</div>`).join("");
+    d.innerHTML = "<b>Partido más votado</b>" + [...PARTIDOS, EMPATE].map(p => `<div><span style="background:${p.color}"></span>${p.nombre}</div>`).join("");
     return d;
   };
   leyenda.addTo(map);
